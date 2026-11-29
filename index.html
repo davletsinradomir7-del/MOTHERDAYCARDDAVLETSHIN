@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="Поздравление с Днём Матери для Розы от Радомира — тёплые слова, пожелания, комплименты.">
+<meta name="theme-color" content="#ee9ca7">
+<title>Для мамы Розы — С Днём Матери! 💐</title>
+<style>
+:root {
+  --pink-dark: #d63384;
+  --pink-mid: #ee9ca7;
+  --pink-light: #ffdde1;
+  --cream: #fff5f7;
+  --text: #4a2c3a;
+  --text-soft: #6b4a58;
+  --shadow: rgba(214, 51, 132, 0.25);
+  --radius-lg: clamp(16px, 4vw, 32px);
+  --radius-md: clamp(12px, 3vw, 20px);
+  --radius-sm: clamp(10px, 2.5vw, 16px);
+  --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Segoe UI', 'Tahoma', system-ui, sans-serif;
+  background: linear-gradient(135deg, #ffdde1 0%, #ee9ca7 40%, #ffb6c1 70%, #ffc0cb 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  color: var(--text);
+  overflow-x: hidden;
+  line-height: 1.65;
+  -webkit-text-size-adjust: 100%;
+}
+img { max-width: 100%; display: block; height: auto; }
+
+.hearts-bg { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.heart {
+  position: absolute; bottom: -60px;
+  font-size: clamp(14px, 3vw, 26px);
+  opacity: 0; animation: floatUp linear infinite;
+  user-select: none;
+}
+@keyframes floatUp {
+  0%   { transform: translateY(0) rotate(0deg) scale(0.6); opacity: 0; }
+  10%  { opacity: 0.85; }
+  50%  { transform: translateY(-50vh) rotate(180deg) scale(1); opacity: 0.75; }
+  90%  { opacity: 0.5; }
+  100% { transform: translateY(-110vh) rotate(360deg) scale(0.8); opacity: 0; }
+}
+
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 2px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 4px 20px rgba(214, 51, 132, 0.12);
+  padding: clamp(6px, 1.5vw, 12px) clamp(8px, 2vw, 20px);
+}
+nav ul {
+  list-style: none;
+  display: flex; justify-content: center; flex-wrap: wrap;
+  gap: clamp(4px, 1.5vw, 10px);
+  max-width: 1100px; margin: 0 auto;
+}
+nav a {
+  display: block; padding: 6px 14px;
+  border-radius: 999px;
+  color: var(--text-soft); text-decoration: none;
+  font-size: clamp(13px, 1.6vw, 16px); font-weight: 600;
+  transition: var(--transition);
+  white-space: nowrap;
+}
+nav a:hover, nav a.active {
+  background: linear-gradient(135deg, var(--pink-dark), var(--pink-mid));
+  color: #fff;
+  box-shadow: 0 4px 14px var(--shadow);
+  transform: translateY(-1px);
+}
+
+section { position: relative; z-index: 1; padding: clamp(40px, 8vw, 90px) clamp(16px, 4vw, 40px); }
+.wrap { max-width: 1100px; margin: 0 auto; }
+.section-title {
+  text-align: center;
+  font-size: clamp(26px, 5vw, 42px);
+  color: #fff;
+  text-shadow: 0 3px 12px var(--shadow);
+  margin-bottom: clamp(20px, 4vw, 40px);
+}
+.section-title span { display: block; font-size: 0.5em; opacity: 0.95; margin-top: 6px; }
+
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+.hero {
+  min-height: calc(100vh - 60px);
+  display: flex; align-items: center; justify-content: center;
+  text-align: center;
+}
+.hero-card {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px);
+  border-radius: var(--radius-lg);
+  padding: clamp(28px, 6vw, 60px) clamp(20px, 5vw, 70px);
+  box-shadow: 0 20px 60px rgba(214, 51, 132, 0.25);
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  max-width: 700px;
+  margin: 0 auto;
+  animation: heroPop 1s ease both;
+}
+@keyframes heroPop {
+  from { opacity: 0; transform: scale(0.9) translateY(30px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+.hero h1 {
+  font-size: clamp(30px, 7vw, 58px);
+  background: linear-gradient(135deg, var(--pink-dark), #b8336a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 12px;
+}
+.hero .sub { font-size: clamp(17px, 3vw, 24px); color: var(--text-soft); }
+.hero .emoji-row { font-size: clamp(28px, 5vw, 44px); margin-top: 18px; letter-spacing: 8px; }
+.hero .scroll-hint {
+  margin-top: 24px; font-size: 14px; color: var(--text-soft);
+  animation: bounce 1.8s infinite;
+}
+@keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
+
+.congrats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: clamp(16px, 3vw, 28px);
+}
+.congrat {
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: var(--radius-md);
+  padding: clamp(20px, 4vw, 34px);
+  box-shadow: 0 10px 30px rgba(214, 51, 132, 0.15);
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  transition: var(--transition);
+}
+.congrat:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 18px 44px rgba(214, 51, 132, 0.28);
+}
+.congrat .icon { font-size: clamp(30px, 5vw, 42px); margin-bottom: 10px; }
+.congrat h3 {
+  font-size: clamp(18px, 2.6vw, 24px);
+  color: var(--pink-dark);
+  margin-bottom: 8px;
+}
+.congrat p { font-size: clamp(15px, 2vw, 17px); color: var(--text-soft); }
+
+.compliments {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: clamp(10px, 2vw, 16px);
+}
+.compliment {
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 999px;
+  padding: clamp(10px, 2vw, 16px) clamp(16px, 3vw, 26px);
+  text-align: center;
+  font-weight: 600;
+  font-size: clamp(14px, 2vw, 17px);
+  color: var(--text-soft);
+  box-shadow: 0 6px 18px rgba(214, 51, 132, 0.12);
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  transition: var(--transition);
+}
+.compliment:hover {
+  background: linear-gradient(135deg, var(--pink-dark), var(--pink-mid));
+  color: #fff;
+  transform: scale(1.06) rotate(-1deg);
+  box-shadow: 0 10px 26px var(--shadow);
+}
+
+.accordion { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+.acc-item {
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: 0 8px 22px rgba(214, 51, 132, 0.14);
+  border: 2px solid rgba(255, 255, 255, 0.9);
+}
+.acc-head {
+  width: 100%;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: clamp(14px, 3vw, 20px) clamp(16px, 3vw, 26px);
+  background: none; border: none;
+  font: inherit; font-weight: 700;
+  font-size: clamp(16px, 2.4vw, 20px);
+  color: var(--pink-dark);
+  cursor: pointer;
+  text-align: left;
+}
+.acc-head .arrow { transition: transform 0.35s ease; font-size: 1.1em; }
+.acc-item.open .acc-head .arrow { transform: rotate(180deg); }
+.acc-body {
+  max-height: 0; overflow: hidden;
+  transition: max-height 0.45s ease;
+}
+.acc-body p {
+  padding: 0 clamp(16px, 3vw, 26px) clamp(14px, 3vw, 20px);
+  color: var(--text-soft);
+  font-size: clamp(15px, 2vw, 17px);
+}
+
+.letter {
+  max-width: 720px; margin: 0 auto;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: var(--radius-lg);
+  padding: clamp(26px, 5vw, 52px);
+  box-shadow: 0 16px 48px rgba(214, 51, 132, 0.2);
+  border: 2px solid rgba(255, 255, 255, 0.95);
+  position: relative;
+}
+.letter::before {
+  content: '💌';
+  position: absolute; top: -22px; left: 50%;
+  transform: translateX(-50%);
+  font-size: 40px;
+  background: var(--cream);
+  border-radius: 50%;
+  padding: 6px 12px;
+  box-shadow: 0 6px 16px var(--shadow);
+}
+.letter p {
+  font-size: clamp(16px, 2.2vw, 19px);
+  color: var(--text-soft);
+  margin-bottom: 14px;
+}
+.letter .sign {
+  text-align: right;
+  font-weight: 700;
+  color: var(--pink-dark);
+  font-size: clamp(18px, 2.6vw, 22px);
+  margin-top: 24px;
+}
+
+.final { text-align: center; }
+.big-heart {
+  font-size: clamp(70px, 15vw, 130px);
+  cursor: pointer;
+  user-select: none;
+  display: inline-block;
+  animation: heartBeat 1.6s infinite;
+  transition: transform 0.2s ease;
+  line-height: 1;
+}
+.big-heart:active { transform: scale(0.9); }
+@keyframes heartBeat {
+  0%, 100% { transform: scale(1); }
+  12% { transform: scale(1.12); }
+  24% { transform: scale(1); }
+  36% { transform: scale(1.08); }
+  48% { transform: scale(1); }
+}
+.heart-counter {
+  margin-top: 14px;
+  font-size: clamp(16px, 2.4vw, 20px);
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 2px 8px var(--shadow);
+}
+.final .final-text {
+  max-width: 640px; margin: 26px auto 0;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: var(--radius-md);
+  padding: clamp(18px, 4vw, 32px);
+  font-size: clamp(16px, 2.2vw, 19px);
+  color: var(--text-soft);
+  box-shadow: 0 10px 30px rgba(214, 51, 132, 0.15);
+}
+.burst-heart {
+  position: fixed; pointer-events: none; z-index: 200;
+  font-size: 24px;
+  animation: burst 1.2s ease forwards;
+}
+@keyframes burst {
+  0%   { opacity: 1; transform: translate(-50%, -50%) scale(0.4); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% - 120px)) scale(1.6) rotate(var(--rot, 0deg)); }
+}
+
+footer {
+  text-align: center;
+  padding: clamp(24px, 5vw, 40px) 16px;
+  color: #fff;
+  font-size: clamp(13px, 1.8vw, 15px);
+  text-shadow: 0 2px 6px var(--shadow);
+  position: relative; z-index: 1;
+}
+
+@media (max-width: 520px) {
+  nav a { padding: 5px 10px; font-size: 12.5px; }
+  .compliments { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="hearts-bg" id="heartsBg"></div>
+
+<nav>
+  <ul>
+    <li><a href="#hero" class="active">Начало</a></li>
+    <li><a href="#congrats">Поздравления</a></li>
+    <li><a href="#compliments">Комплименты</a></li>
+    <li><a href="#wishes">Пожелания</a></li>
+    <li><a href="#letter">Письмо</a></li>
+    <li><a href="#final">Сердце</a></li>
+  </ul>
+</nav>
+
+<header class="hero" id="hero">
+  <div class="hero-card">
+    <h1>Роза, с Днём Матери!</h1>
+    <p class="sub">Этот сайт создан специально для тебя — самым дорогим человеком на свете 💐</p>
+    <div class="emoji-row">🌸❤️🌷💖🌹✨</div>
+    <p class="scroll-hint">Прокрути вниз ↓</p>
+  </div>
+</header>
+
+<section id="congrats">
+  <div class="wrap">
+    <h2 class="section-title reveal">Поздравления <span>восемь тёплых слов</span></h2>
+    <div class="congrats-grid">
+      <div class="congrat reveal">
+        <div class="icon">🌹</div>
+        <h3>Ты — роза</h3>
+        <p>Роза — значит роза, и это чистая правда. Ты расцветаешь каждую весну, и рядом с тобой всё становится теплее и красивее.</p>
+      </div>
+      <div class="congrat reveal">
+        <div class="icon">☀️</div>
+        <h3>Наше солнце</h3>
+        <p>Когда ты улыбаешься, дом наполняется светом. Спасибо, что даришь нам тепло каждый день.</p>
+      </div>
+      <div class="congrat reveal">
+        <div class="icon">🤗</div>
+        <h3>Твои объятия</h3>
+        <p>Самое безопасное место в мире — это твои объятия. В них все беды становятся меньше, а радость — больше.</p>
+      </div>
+      <div class="congrat reveal">
+        <div class="icon">✨</div>
+        <h3>Женщина-чудо</h3>
+        <p>Ты успеваешь всё: заботиться, любить, поддерживать и вдохновлять. Ты — настоящее чудо, Роза.</p>
+      </div>
+      <div class="congrat reveal">
+        <div class="icon">💚</div>
+        <h3>Крепкого здоровья</h3>
+        <p>Пусть каждое утро начинается с лёгкости, а каждый вечер — с улыбки. Здоровья тебе, дорогая!</p>
+      </div>
+      <div class="congrat reveal">
+        <div class="icon">🌈</div>
+        <h3>Пусть сбываются мечты</h3>
+        <p>Ты столько дарила нам — теперь пусть исполнится каждая твоя мечта, даже самая маленькая.</p>
+      </div>
+      <div class="congrat reveal">
+        <div class="icon">☕</div>
+        <h3>Маленькие радости</h3>
+        <p>Пусть жизнь радует тебя ароматным кофе, цветами, любимой музыкой и тёплыми словами каждый день.</p>
+      </div>
+      <div class="congrat reveal">
+        <div class="icon">❤️</div>
+        <h3>Мы тебя любим</h3>
+        <p>Не только сегодня. Мы любим тебя каждый день, каждый час и каждую секунду — просто так, без повода.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="compliments">
+  <div class="wrap">
+    <h2 class="section-title reveal">Комплименты <span>двадцать четыре — по одному на каждый час твоей заботы</span></h2>
+    <div class="compliments">
+      <div class="compliment reveal">Самая красивая 🌷</div>
+      <div class="compliment reveal">Самая добрая 🕊️</div>
+      <div class="compliment reveal">Королева 👑</div>
+      <div class="compliment reveal">Самая умная 🧠✨</div>
+      <div class="compliment reveal">Наше солнце ☀️</div>
+      <div class="compliment reveal">Волшебница 🪄</div>
+      <div class="compliment reveal">Самая лучшая мама 🏆</div>
+      <div class="compliment reveal">Звезда ⭐</div>
+      <div class="compliment reveal">Твои руки — золото 💛</div>
+      <div class="compliment reveal">Улыбка — топ 🔥</div>
+      <div class="compliment reveal">Хозяйка-чародейка 🏡✨</div>
+      <div class="compliment reveal">Самая нежная 🌸</div>
+      <div class="compliment reveal">Мудрая 👵📖</div>
+      <div class="compliment reveal">Весёлая 😄</div>
+      <div class="compliment reveal">Мама-супергерой 🚀</div>
+      <div class="compliment reveal">Самая терпеливая 🌿</div>
+      <div class="compliment reveal">Танцор-звезда 💃</div>
+      <div class="compliment reveal">Сердце из золота 💎</div>
+      <div class="compliment reveal">Вдохновение 💫</div>
+      <div class="compliment reveal">Опора семьи 🏛️</div>
+      <div class="compliment reveal">Самая любимая 💖</div>
+      <div class="compliment reveal">Гордость Радомира 🎖️</div>
+      <div class="compliment reveal">Ты — чудо 🌹</div>
+    </div>
+  </div>
+</section>
+
+<section id="wishes">
+  <div class="wrap">
+    <h2 class="section-title reveal">Пожелания <span>нажми на любой, чтобы открыть</span></h2>
+    <div class="accordion">
+      <div class="acc-item reveal">
+        <button class="acc-head">Здоровье и силы <span class="arrow">▼</span></button>
+        <div class="acc-body"><p>Пусть тело будет бодрым, сон — крепким, а энергия — как у букета цветов, который стоит всю неделю. Береги себя, ты у нас одна.</p></div>
+      </div>
+      <div class="acc-item reveal">
+        <button class="acc-head">Счастье каждый день <span class="arrow">▼</span></button>
+        <div class="acc-body"><p>Пусть счастье приходит даже в мелочах: в утреннем кофе, в песне по радио, в сообщении от близких. А в большие праздники пусть счастье приходит с ключами от новой машины 🚗.</p></div>
+      </div>
+      <div class="acc-item reveal">
+        <button class="acc-head">Много цветов <span class="arrow">▼</span></button>
+        <div class="acc-body"><p>Роза заслуживает того, чтобы ей дарили розы. Пусть в твоей вазе всегда будет букет, а в сердце — весна.</p></div>
+      </div>
+      <div class="acc-item reveal">
+        <button class="acc-head">Мир в доме <span class="arrow">▼</span></button>
+        <div class="acc-body"><p>Пусть в доме всегда будет тепло, уют и смех. А ссоры — только из-за того, кто последний кусок торта.</p></div>
+      </div>
+      <div class="acc-item reveal">
+        <button class="acc-head">Путешествия и открытия <span class="arrow">▼</span></button>
+        <div class="acc-body"><p>Пусть будет возможность увидеть новые города, встретить рассветы в красивых местах и привозить домой чемодан впечатлений.</p></div>
+      </div>
+      <div class="acc-item reveal">
+        <button class="acc-head">Достаток и благополучие <span class="arrow">▼</span></button>
+        <div class="acc-body"><p>Пусть кошелёк не пустеет, а мечты о хорошем — сбываются без лишних ожиданий.</p></div>
+      </div>
+      <div class="acc-item reveal">
+        <button class="acc-head">Любовь и внимание <span class="arrow">▼</span></button>
+        <div class="acc-body"><p>Пусть вокруг тебя всегда будут люди, которые ценят, слышат и обнимают. Ты это заслуживаешь больше всех.</p></div>
+      </div>
+      <div class="acc-item reveal">
+        <button class="acc-head">Просто быть собой <span class="arrow">▼</span></button>
+        <div class="acc-body"><p>Пусть у тебя всегда будет время на то, что нравится именно тебе: книги, прогулки, музыку, чай с печеньем. Ты — не только мама, ты — Роза, и это прекрасно.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="letter">
+  <div class="wrap">
+    <h2 class="section-title reveal">Письмо от Радомира</h2>
+    <div class="letter reveal">
+      <p>Дорогая мама, Роза!</p>
+      <p>Сегодня твой день, и я хочу сказать тебе то, что не всегда говорю вслух: спасибо. Спасибо за то, что ты всегда рядом — и в радости, и когда мне было трудно. За то, что веришь в меня, даже когда я сам сомневаюсь.</p>
+      <p>Ты научила меня главному — быть добрым, не сдаваться и любить. Всё хорошее, что есть во мне, — это твоя заслуга.</p>
+      <p>Я хочу, чтобы ты знала: ты — самая лучшая. Я горжусь тобой и люблю тебя бесконечно.</p>
+      <p class="sign">— Твой Радомир ❤️</p>
+    </div>
+  </div>
+</section>
+
+<section id="final" class="final">
+  <div class="wrap">
+    <h2 class="section-title reveal">Нажми на сердце</h2>
+    <div class="big-heart reveal" id="bigHeart">❤️</div>
+    <div class="heart-counter" id="heartCounter">0 сердец любви</div>
+    <div class="final-text reveal">
+      Роза, пусть этот день будет таким же тёплым, как твоя забота. С Днём Матери! Ты — наше всё 🌸
+    </div>
+  </div>
+</section>
+
+<footer>С любовью, Радомир 💐 · С Днём Матери, Роза!</footer>
+
+<script>
+// 1. Фоновые сердечки
+const bg = document.getElementById('heartsBg');
+const heartChars = ['❤️','💕','🌸','💖','🌹','💗'];
+for (let i = 0; i < 18; i++) {
+  const h = document.createElement('div');
+  h.className = 'heart';
+  h.textContent = heartChars[Math.floor(Math.random() * heartChars.length)];
+  h.style.left = Math.random() * 100 + '%';
+  h.style.animationDuration = (8 + Math.random() * 10) + 's';
+  h.style.animationDelay = Math.random() * 12 + 's';
+  bg.appendChild(h);
+}
+
+// 2. Плавное появление при скролле
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// 3. Подсветка активного пункта меню
+const navLinks = document.querySelectorAll('nav a');
+const sections = document.querySelectorAll('section[id], header[id]');
+const navObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+    }
+  });
+}, { rootMargin: '-40% 0px -55% 0px' });
+sections.forEach(s => navObserver.observe(s));
+
+// 4. Аккордеон пожеланий
+document.querySelectorAll('.acc-head').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.parentElement;
+    const body = item.querySelector('.acc-body');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.acc-item.open').forEach(o => {
+      o.classList.remove('open');
+      o.querySelector('.acc-body').style.maxHeight = null;
+    });
+    if (!isOpen) {
+      item.classList.add('open');
+      body.style.maxHeight = body.scrollHeight + 'px';
+    }
+  });
+});
+
+// 5. Большое сердце: счётчик + фейерверк сердечек
+const bigHeart = document.getElementById('bigHeart');
+const counter = document.getElementById('heartCounter');
+let count = 0;
+bigHeart.addEventListener('click', e => {
+  count++;
+  counter.textContent = count + (count % 10 === 1 && count % 100 !== 11 ? ' сердце любви' :
+    (count % 10 >= 2 && count % 10 <= 4 && (count % 100 < 10 || count % 100 >= 20)) ? ' сердца любви' : ' сердец любви');
+  for (let i = 0; i < 6; i++) {
+    const s = document.createElement('div');
+    s.className = 'burst-heart';
+    s.textContent = heartChars[Math.floor(Math.random() * heartChars.length)];
+    s.style.left = (e.clientX || window.innerWidth / 2) + 'px';
+    s.style.top = (e.clientY || window.innerHeight / 2) + 'px';
+    s.style.setProperty('--dx', (Math.random() * 120 - 60) + 'px');
+    s.style.setProperty('--rot', (Math.random() * 90 - 45) + 'deg');
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 1300);
+  }
+});
+</script>
+</body>
+</html>
